@@ -118,7 +118,8 @@ There is no exact image overlap between train and test, but that does not rule
 out similar crops, resized copies, or other near-duplicates. This audit also
 does not establish medical correctness.
 
-Nothing was removed or relabeled. The original file checksums are unchanged.
+The original downloaded files were not changed or relabeled, and their checksums
+are unchanged. A separate row-cleaned copy is described in Section 9 below.
 The detailed report and inspection outputs remain local under
 `data/inspection/` and are ignored by Git.
 
@@ -137,3 +138,26 @@ The detailed report and inspection outputs remain local under
   overlap, and 2,800 repeated image-question-answer occurrences across all
   splits for the same upstream revision. These agree with our counts. This
   is a separate maintainer's audit, not an official author audit.
+
+## 9. Separate row-cleaned copy
+
+The local `data/pathvqa_clean/` copy preserves valid Q/A and keeps one copy of
+each exact image-question-answer record within its original split. Both labels
+for the 16 confirmed yes/no conflicts are set aside in a quarantine file.
+
+| Split | Repeated rows removed | Conflicting rows set aside | Retained rows |
+| --- | ---: | ---: | ---: |
+| Train | 1,659 | 24 | 17,971 |
+| Validation | 530 | 2 | 5,727 |
+| Test | 608 | 6 | 6,105 |
+| Total | 2,797 | 32 | 29,803 |
+
+All original images remain in their original splits, and the retained image
+bytes, questions, and answers are unchanged. Other valid Q/A for the images with
+conflicting labels are preserved. Exclusion reasons and source-row mappings are
+saved with the cleaned copy.
+
+Cross-split exact and visual overlap was deliberately left unchanged. The
+cleaned copy does not establish image-independent evaluation and should be
+identified as a derived dataset when reporting scores. The cleaned data,
+quarantine, and audit files remain local and are ignored by Git.
