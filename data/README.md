@@ -1,7 +1,10 @@
 # PathVQA data inspection
 
-All 32,632 rows were inspected and all 4,288 distinct images were decoded. The
-files are readable, but the annotations contain duplicates and inconsistencies.
+All 32,632 rows were inspected and all 4,288 distinct images were decoded.
+Multiple questions per image, short answers, and different image types are
+normal dataset characteristics. Repeated identical records and a small set of
+confirmed yes/no label conflicts were also found. These findings do not
+establish that the dataset is broadly unreliable.
 
 ## 1. What each row contains
 
@@ -32,10 +35,20 @@ validation, giving 4,288 distinct images overall.
 There are 2,797 repeated image-question-answer rows within splits, about 8.57%
 of all rows.
 
-Some rows repeat the same image, question, and answer. They do not add new
-information.
+These counts compare the original image bytes, question text, and answer text,
+without treating different filenames as different images. Repeated identical
+records are redundant, but do not by themselves mean that the answers are
+incorrect.
 
-## 4. Contradictory labels and multiple answers
+Across all splits, there are 2,800 repeated image-question-answer occurrences.
+The difference is three records that also repeat between train and validation.
+
+## 4. Multiple answers and confirmed yes/no conflicts
+
+There are 1,140 image/question groups with multiple answer strings. This does
+not automatically indicate an error. For one image, "What is present?" has
+answers including "esophagus," "gastrointestinal," and "varices," describing
+different aspects of the image. Multiple answers can be valid.
 
 There are 16 cases where the exact same image and question have both "yes" and
 "no" answers:
@@ -44,16 +57,18 @@ There are 16 cases where the exact same image and question have both "yes" and
 - Validation: 1 case.
 - Test: 3 cases.
 
-For example, one image has both answers to "Is larynx present?"
+All 16 cases were independently rechecked by comparing the original JPEG
+bytes and exact question text, without relying on computed image IDs. For
+example, one image has both answers to "Is larynx present?"
+
+These 16 pairs involve 32 rows, about 0.10% of the dataset. This does not mean
+that all 32 labels are wrong, and it is not an estimate of the dataset's total
+error rate.
 
 Their exact source locations are saved locally in
 `data/inspection/answer_conflicts.json`. Neither label has been selected as the
-correct one.
-
-Separately, 1,140 image/question groups have multiple answer strings. These are
-not necessarily mistakes. For one image, "What is present?" has answers
-including "esophagus," "gastrointestinal," and "varices," describing different
-aspects of the image.
+correct one. The independent verification is recorded in
+`data/inspection/recheck.json`.
 
 ## 5. Question and answer patterns
 
@@ -106,3 +121,19 @@ does not establish medical correctness.
 Nothing was removed or relabeled. The original file checksums are unchanged.
 The detailed report and inspection outputs remain local under
 `data/inspection/` and are ignored by Git.
+
+## 8. Published context and external checks
+
+- [Pathological Visual Question Answering, He et al.](https://arxiv.org/html/2010.12435v1):
+  the PathVQA authors describe medical verification of the annotations and
+  acknowledge that some noise and errors may remain. This does not verify our
+  exact local counts.
+- [PathChat paper, Lu et al., Extended Figure 8](https://arxiv.org/html/2312.07814v1):
+  the researchers discuss examples of vague questions and contradictory
+  reference answers in PathVQA. Their findings provide published context,
+  rather than verification of our specific 16 cases.
+- [Separate public PathVQA repackaging audit](https://huggingface.co/datasets/nursultandev/pathmmu-pathvqa):
+  the maintainer reports 4,288 distinct images, one train/validation image
+  overlap, and 2,800 repeated image-question-answer occurrences across all
+  splits for the same upstream revision. These agree with our counts. This
+  is a separate maintainer's audit, not an official author audit.
