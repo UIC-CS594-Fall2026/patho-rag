@@ -18,9 +18,9 @@ Students will develop a system that integrates vector embeddings, vector databas
 
 **Dataset: PathVQA**
 
-- 4,998 pathology images
-- 32,799 question-answer pairs
-- Derived from pathology textbooks and the Pathology Education Informational Resource (PEIR)
+Our cleaned copy contains 4,288 distinct images and 29,803 question-answer rows.
+The training split contains 2,599 images and 17,971 Q/A rows.
+See [the data inspection and cleaning notes](data/README.md) for the counts and limitations.
 
 Dataset: https://huggingface.co/datasets/flaviagiammarino/path-vqa
 
@@ -31,6 +31,29 @@ Pathology Language-Image Pretraining (PLIP) is a candidate model for generating 
 Repository: https://github.com/pathologyfoundation/plip
 
 These resources are recommended starting points. The implementation design and evaluation methodology should be documented by each team.
+
+## Local Qdrant Setup
+
+Use Python 3.11 to create the project environment:
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/setup_qdrant.py
+```
+
+This creates a persistent local Qdrant collection named `pathvqa_train_plip`
+under `data/qdrant/`, with 512-dimensional vectors and cosine similarity.
+It runs inside Python without a separate database server.
+See the [Qdrant local-mode documentation](https://github.com/qdrant/qdrant-client#local-mode).
+
+The collection starts empty. Re-running the setup preserves existing records
+and checks that the vector configuration is compatible.
+The database files and Python environment are ignored by Git.
+
+The planned record contains one training-image vector plus metadata for its
+image ID, local image path, original Q/A pairs, and source information.
+Preparing these records and generating PLIP embeddings are the next steps.
 
 ## Project Documentation
 
