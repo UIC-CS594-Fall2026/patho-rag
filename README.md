@@ -13,8 +13,11 @@ Embedding models use frozen pretrained weights, without fine-tuning.
 
 The retrieval experiments are complete. **BiomedCLIP global + local** is our
 working retriever. Single-image retrieval and Gemini description generation
-are implemented. The with-retrieval versus image-only generation comparison
-has not been run yet.
+are implemented. A 50-image validation comparison completed and verified all
+100 descriptions before scoring. Retrieval increased literal annotation overlap,
+but a ten-case AI review found both useful additions and misleading reference
+diagnoses. See the [50-image study](docs/generation_evaluation_50.md) and the
+earlier [five-image pilot](docs/generation_pilot.md).
 
 ## Data and Storage
 
@@ -132,10 +135,11 @@ Errors are saved without the key. Existing output directories are never
 overwritten. A completed response must have a normal stop reason; blocked or
 truncated responses remain available for inspection and are not retried.
 
-The first live smoke test completed one retrieval-augmented request on a
-validation image. This confirms connectivity, not description quality or a
-benefit from retrieval. The paired generation comparison and final test-set
-evaluation remain pending.
+The five-image pilot and the larger 50-image study are saved separately.
+The latter used the unchanged generator and retriever on 50 newly sampled
+validation images. All 100 responses passed completion and input-integrity
+checks before comparison. These studies do not establish clinical accuracy.
+Final test-set evaluation remains pending.
 
 ## Results and Evaluation
 
