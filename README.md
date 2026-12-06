@@ -76,6 +76,70 @@ prepared output or unfinished build directory. Images retain their original
 bytes and color modes; RGB conversion belongs to the later embedding step.
 These generated files remain ignored by Git.
 
+## Sample PLIP Retrieval Check
+
+After preparing the training records, run:
+
+```bash
+.venv/bin/python scripts/sample_retrieval.py
+```
+
+This uses the pretrained `vinid/plip` vision encoder at revision
+`67ade53ddd32195868f422585f72698ef5d15094`, with unchanged weights on CPU.
+Images are converted to RGB, then processed with the model's published resizing,
+center crop, and normalization. Each embedding is a normalized 512-number vector.
+
+The sample contains 128 training images, including RGB, CMYK, and grayscale
+originals, selected with seed 42. Their vectors and original Q/A metadata are
+saved in the separate `pathvqa_train_plip_sample` collection. The main collection
+is left unchanged.
+
+Eight distinct validation images are used as image-only queries. Exact image
+bytes shared with training are skipped when choosing these sample queries;
+validation answers are not read or indexed. Each query returns three distinct
+training images. This does not change the dataset or establish visually
+independent evaluation splits.
+
+The script checks embedding dimensions and norms, persisted vectors and Q/A
+metadata, self-search, and agreement with direct NumPy cosine rankings.
+Arrays, selected records, query images, results, and a summary are saved under
+`data/plip_sample/`. Model files are cached under `data/models/`. Both directories
+are ignored by Git. Existing sample outputs or collections are not overwritten.
+
+This is a functional check, not a retrieval-quality or medical-accuracy benchmark.
+
+## Full Training Index and Validation Retrieval
+
+After the sample check, run:
+
+```bash
+.venv/bin/python scripts/embed_and_retrieve.py
+```
+
+This completes the `pathvqa_train_plip` collection with all 2,599 training
+images and their 17,971 original Q/A pairs. It checks compatibility before
+reusing the 128 sample embeddings, then embeds the remaining 2,471 images
+with the same pinned PLIP model and official preprocessing.
+
+All 832 unique validation images are used as image-only queries. The eight
+existing query embeddings are reused. Validation answers are not read or
+indexed by this script. Each query returns five distinct training images,
+with IDs and cosine scores saved for later analysis. Exact image overlap
+with training is flagged in the query manifest and results rather than
+removed from the dataset. Overlapping cases should be reported separately.
+
+The script verifies every persisted training vector and Q/A payload after
+reopening Qdrant and checks every validation query's scores against direct
+NumPy cosine search. It saves embeddings, image ID mappings, validation
+query images, rankings, checksums, and a run summary under `data/plip_full/`.
+Result image IDs resolve to the original annotations in
+`data/prepared/train/records.jsonl` and the Qdrant payloads.
+
+Existing full-run output, an unfinished build directory, or a nonempty main
+collection stops the script before insertion. The original sample is preserved,
+and all generated data remains ignored by Git. Retrieval relevance and the
+effect on generated descriptions require a separate evaluation.
+
 ## Project Documentation
 
 Each team should update this README with:
