@@ -140,6 +140,43 @@ collection stops the script before insertion. The original sample is preserved,
 and all generated data remains ignored by Git. Retrieval relevance and the
 effect on generated descriptions require a separate evaluation.
 
+## Embedding Comparisons
+
+`scripts/compare_retrieval.py` compares the saved PLIP crop baseline, whole-image
+PLIP padding, BiomedCLIP with its standard crop, and BiomedCLIP reranking of the
+first 20 PLIP candidates. It uses frozen, pinned models and separate collections.
+The downloaded model files must already be available under `data/models/`.
+Its arrays, top-20 rankings, settings and annotation-based review are saved in
+`data/retrieval_comparison/`.
+
+To compare global and local views with both encoders, run:
+
+```bash
+.venv/bin/python scripts/compare_multiview.py
+```
+
+This uses the same 2,599 training images and 832 validation queries. Each image
+has one padded full-image view and three square crops, each covering 75% of its
+shorter side. Crops run along the longer axis at the start, middle and end.
+Square images use the horizontal axis. These are geometric windows, not
+detected panels. Every view is resized to 224 x 224 and normalized for its model.
+
+Each experimental Qdrant collection contains one point per original image,
+with one global vector, three local vectors and one original Q/A payload.
+The global score is full-view cosine. The local score averages each query
+crop's best match among all three reference crops, allowing different positions
+to match. The final score weights global and local equally. Both models use
+the same fixed geometry and scoring rule; their vector spaces remain separate.
+
+The script saves embeddings, image order, crop coordinates, top-20 distinct-image
+rankings and all training-candidate component scores under
+`data/multiview_comparison/`. It verifies persisted vectors, payloads and every
+query's Qdrant scores against NumPy. Expensive embeddings are saved before
+search begins. Existing outputs and collection names are never overwritten.
+A backup of prior result files and code, with checksums, is recorded in
+`data/multiview_comparison/preservation.json` and stored in
+`data/experiment_archive/`.
+
 ## Project Documentation
 
 Each team should update this README with:
