@@ -251,13 +251,6 @@ Run the metric tests with:
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-## Project Documentation
-
-The [repository inventory](docs/repository_inventory.md) explains the code,
-documentation and local-only artifacts. The
-[submission checklist](docs/submission_checklist.md) separates completed work
-from the remaining setup verification, evaluation and video work.
-
 ## Academic Integrity and LLM Usage
 
 All submitted work must be original.

@@ -227,3 +227,7 @@ __marimo__/
 
 # Local desktop metadata
 .DS_Store
+
+# Local video preparation notes
+/docs/video_demo_script.md
+/docs/video_demo_walkthrough.md
