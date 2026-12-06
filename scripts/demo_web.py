@@ -39,11 +39,15 @@ def save_json(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
 
 
+def example_record(case):
+    for example in read_json(ROOT / 'results/demo_examples.json')['examples']:
+        if example['case'] == case:
+            return example
+    raise ValueError('Unknown demonstration example.')
+
+
 def example_path(case):
-    if case not in [24, 35]:
-        raise ValueError('Unknown demonstration example.')
-    plan = read_json(ROOT / 'data/generation_evaluation_50/plan.json')
-    return ROOT / next(c['image_path'] for c in plan['cases'] if c['case'] == case)
+    return ROOT / example_record(case)['image_path']
 
 
 def metadata():
@@ -198,12 +202,11 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('Invalid reference path.')
                 return self.image(file)
             if len(parts) == 3 and parts[:2] == ['api', 'saved']:
-                case = int(parts[2]); example_path(case)
-                base = ROOT / f'data/generation_evaluation_50/image_{case:02d}'
+                case = int(parts[2]); example = example_record(case)
                 return self.reply(200, {'case': case, 'cached_example': True,
                     'label': 'Saved validation output from the earlier 50-image study. No new API request.',
-                    'image_only': (base / 'image_only/description.txt').read_text(),
-                    'rag': (base / 'rag/description.txt').read_text()})
+                    'image_only': example['descriptions']['image_only']['text'],
+                    'rag': example['descriptions']['rag']['text']})
             return self.reply(404, {'error': 'Not found.'})
         except (ValueError, FileNotFoundError, KeyError):
             self.reply(400, {'error': 'The requested local artifact is unavailable or the request is invalid.'})

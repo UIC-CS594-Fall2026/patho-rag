@@ -95,37 +95,35 @@ remain local and are ignored by Git. Small results summaries are tracked in
 
 ## Setup and Retrieval
 
-Use Python 3.11:
+For a fresh checkout, follow the [complete setup guide](docs/setup.md). It
+includes the pinned dataset and model downloads, cleaning, index creation,
+website startup and the separate prerequisites for historical evaluations.
+
+Use Python 3.11. Qdrant runs inside the Python process; no Docker container or
+separate database server is needed. Once the local index and model cache are
+prepared, start the website from the repository root:
 
 ```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/setup_qdrant.py
+.venv/bin/python scripts/demo_web.py
 ```
 
-The following is the original run sequence, with the cleaned data available
-under `data/pathvqa_clean/`, including its manifest and row map:
+Open http://127.0.0.1:8765. The website supports uploading a JPEG or PNG,
+retrieving five references and generating image-only or RAG descriptions.
+Only the generation buttons call Gemini. Supply `GEMINI_API_KEY` in the
+ignored `.env` file for generation; retrieval needs no Gemini key.
+Use `--port 8766` if the default port is already occupied.
 
-```bash
-.venv/bin/python scripts/prepare_training_records.py
-.venv/bin/python scripts/sample_retrieval.py
-.venv/bin/python scripts/embed_and_retrieve.py
-.venv/bin/python scripts/compare_retrieval.py
-.venv/bin/python scripts/compare_multiview.py
-```
+The two saved validation examples are exported in
+[`results/demo_examples.json`](results/demo_examples.json), with original
+source checksums. Their images are reconstructed by the setup pipeline;
+the original 50-image experiment directory is not needed to display them.
+These saved outputs remain labeled separately from new generations.
 
-The sample script downloads the pinned PLIP checkpoint. The comparison scripts
-also require the pinned BiomedCLIP checkpoint cached under `data/models/`.
-See [experiment settings and prerequisites](docs/retrieval_experiments.md).
-Completed outputs and experimental collections are protected against overwrite;
-do not rerun this sequence over the existing completed runs.
-
-The existing cleaning and audit source is now under
-[`scripts/data_audit/`](scripts/data_audit/README.md), with the pinned upstream
-file manifest in [`configs/dataset_source.json`](configs/dataset_source.json).
-A fresh checkout still needs the original dataset, model checkpoints and
-reviewed overlap artifacts. A complete clean-machine replay has not yet been
-verified; the commands above describe the existing local workflow.
+Completed experiment directories and collections are protected against
+overwrite. Use the fresh-checkout instructions in a separate directory when
+rebuilding. Reviewed overlap and judgment artifacts are needed for historical
+evaluation replay, not for single-image retrieval or the website. See the
+[replay prerequisites](docs/setup.md#historical-evaluation-artifacts).
 
 ## Retrieve References for One Image
 

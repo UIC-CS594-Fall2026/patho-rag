@@ -1,0 +1,42 @@
+{
+  "purpose": "Two saved validation illustrations for the local website; not new generations or an evaluation sample.",
+  "source_study": "docs/generation_evaluation_50.md",
+  "source_plan_sha256": "8c0d83196998aadac21aa31bd4b0c9ed52e7fda56466c2cebafcfe97e751343e",
+  "model": "gemini-3.5-flash-lite",
+  "examples": [
+    {
+      "case": 24,
+      "image_id": "94e1743cf4b8c1b5e63cc95be9984244f59f02da2ee601a84c124b7dac5c94b8",
+      "image_path": "data/plip_full/validation_images/94e1743cf4b8c1b5e63cc95be9984244f59f02da2ee601a84c124b7dac5c94b8.jpg",
+      "descriptions": {
+        "image_only": {
+          "text": "The query image shows a low-to-medium power histological view of lung tissue, demonstrating an airway (such as a bronchiole or small bronchus) with a lumen extensively filled with inflammatory cells, primarily neutrophils and cellular debris, forming an exudate. The surrounding airway wall shows infiltration by inflammatory cells and mild epithelial alterations. Surrounding alveolar spaces are visible, some containing sparse inflammatory cells or macrophages. The findings are characteristic of acute bronchiolitis or suppurative bronchitis within pulmonary parenchyma.\n",
+          "source": "data/generation_evaluation_50/image_24/image_only/description.txt",
+          "source_sha256": "cffcbb9fccc929203e1380086c214d964c0c853620214a677667cf4354193240"
+        },
+        "rag": {
+          "text": "The query image shows a low-to-medium power, H&E-stained histologic section of lung tissue [R1]. A central airway or bronchiole is prominently visible, containing an accumulation of inflammatory\n cells within its lumen (bronchial plugging). Surrounding the airway, the alveolar architecture displays features suggestive of emphysematous change, characterized by enlarged air spaces and simplified alveolar walls [R1]. Chronic inflammatory infiltrates and pigment-laden macrophages may be present in the interstitial and peribronchiolar regions. The findings are consistent with chronic obstructive pulmonary disease manifestations such as chronic bronchiolitis and emphysema in a smoker [R1], though definitive clinical correlation is required.\n",
+          "source": "data/generation_evaluation_50/image_24/rag/description.txt",
+          "source_sha256": "03494551b4489cd69ab04ae34ace113d17a90ae2f8bc9c28480d4694726edf00"
+        }
+      }
+    },
+    {
+      "case": 35,
+      "image_id": "e810dc2e66f41cc3013095cc1ce761aebd179ad0f3edad9bbbf8d20cf641234c",
+      "image_path": "data/plip_full/validation_images/e810dc2e66f41cc3013095cc1ce761aebd179ad0f3edad9bbbf8d20cf641234c.jpg",
+      "descriptions": {
+        "image_only": {
+          "text": "The query image shows a histological section stained with hematoxylin and eosin (H&E), displaying a dense glandular and ductal proliferation within a fibrous stroma. The architecture features numerous branching tubules and cystic glandular spaces of varying sizes, some containing eosinophilic inspissated secretions or homogeneous proteinaceous material. The epithelial cells lining these structures are predominantly cuboidal to columnar with relatively uniform round nuclei and moderate cytoplasm, organized in nests, cords, and duct-like formations. The intervening stroma is composed of fibrous connective tissue separating the epithelial lobules. The overall appearance is suggestive of a benign salivary gland lesion, such as pleomorphic adenoma or sclerosing polycystic adenosis, though definitive classification requires clinical correlation.\n",
+          "source": "data/generation_evaluation_50/image_35/image_only/description.txt",
+          "source_sha256": "813c2ad80fead65cf035ab267cfce1fb83786a67d83f83e3b1aed2d499af3fc4"
+        },
+        "rag": {
+          "text": "The query image shows a histological section stained with hematoxylin and eosin (H&E), featuring glandular tissue with prominent ductal structures and acinar cells. Several dilated ducts are visible, containing dense, homogeneous, eosinophilic secretions or luminal plugs. The surrounding stroma shows varying degrees of fibrous tissue and intervening\n lobules of glandular parenchyma. Based on reference context, the appearance is consistent with pancreatic tissue showing features associated with cystic fibrosis or chronic pancreatitis [R1\u2013R5], characterized by inspissated secretions within ducts and parenchymal changes.\n",
+          "source": "data/generation_evaluation_50/image_35/rag/description.txt",
+          "source_sha256": "c3c494eb6133d6047b5ddf20d8071659d8ea4b6525f50cf293da0bbae042b70a"
+        }
+      }
+    }
+  ]
+}
