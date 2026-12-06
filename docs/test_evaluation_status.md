@@ -2,8 +2,10 @@
 
 The frozen system has generated all 600 descriptions for the fixed 300-image
 test sample. The first semantic evaluation is provisional. The later AI
-answer-extraction evaluation remains incomplete, so its final accuracy,
-exact-match and word-overlap F1 have not been published.
+answer-extraction run was stopped by the user, who authorized scoring all 410
+completed responses and cancelled the remaining 190. Its
+[separate stopped-study report](test_reader_evaluation_410.md) scores every
+completed response and gives a matched comparison on 144 images.
 
 ## Collection
 
@@ -81,9 +83,13 @@ converted into yes/no. A copied long answer or a valid synonym can lose lexical
 credit. Repeated generic questions can have different gold targets for an
 image, which also limits interpretation.
 
-Scoring requires all 600 main reader responses to be present and verified.
-The newer reader run is incomplete at this repository checkpoint. Its
-partial responses stay local and are not exported as a final comparison.
+The original scorer requires all 600 main reader responses to be present and
+verified. The user subsequently authorized a separate stopped-study scorer
+for the existing 410 responses. Those are now scored, with matched comparisons
+on 144 complete image pairs and descriptive scores for all 410 responses.
+The raw 2,863 answer records remain local; a small summary is tracked in
+`results/test_reader_evaluation_410.json`. No result is claimed for the unrun
+190 responses or as the originally planned full 300-image reader comparison.
 See the [reader protocol](test_reader_evaluation_protocol.md) for allocation,
 resume, retry and quota behavior. API availability and environment network
 restrictions have interrupted execution; do not assume a live worker solely
@@ -95,6 +101,7 @@ because a saved status still says running.
 - `data/test_description_evaluation_300/`: semantic judgments, scores and triage.
 - `data/description_reader_pilot_10/`: failed pilot, review and snapshots.
 - `data/test_reader_evaluation_300/`: later reader payloads, responses, ledgers and resume evidence.
+- `data/test_reader_evaluation_300/comparison_410/`: all 410 offline scores, the matched comparison and verification.
 - `data/experiment_archive/`: verified backups and integrity receipts.
 
 These are ignored local artifacts. The tracked summaries provide provenance

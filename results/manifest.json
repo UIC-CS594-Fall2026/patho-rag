@@ -56,7 +56,7 @@
     "results/retrieval_review_3008.csv": "9d0c8e71e62520225e6e4f6fe78aa6cf0af883beb08d231ec359c69c32a8a7f5",
     "results/development_review_40.csv": "e85d15bbdee33a95ae94e38af906b0c10d58ade8975fc29bda35746d84918b33"
   },
-  "test_evaluation_status": "600 descriptions collected; semantic scores provisional; separate reader evaluation incomplete",
+  "test_evaluation_status": "600 original descriptions collected; semantic scores provisional; user-approved stopped reader study scored all 410 completed responses with a 144-image matched comparison.",
   "exported_test_artifacts": {
     "results/test_generation_300.json": {
       "sha256": "b361a9ef399b4b6d33c69c4627f484c0e7351b537fa7cb6f09f5c312b549edfb"
@@ -66,7 +66,11 @@
     },
     "results/description_reader_pilot_10.json": {
       "sha256": "3cd2eb92ae457dc9776cf559568f4dfd8ea983904d6f8742551d674e1905ba10"
+    },
+    "results/test_reader_evaluation_410.json": {
+      "sha256": "40fb4669e7cbf0133b7dc574ea5521a862d9e92d355a20baa126d03b92b6c38a"
     }
   },
-  "incomplete_reader_results_exported": false
+  "incomplete_reader_results_exported": false,
+  "reader_scoring_scope": "Explicitly authorized 410-response stopped study, not the originally planned 600-response study."
 }

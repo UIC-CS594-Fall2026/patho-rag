@@ -22,8 +22,12 @@ earlier [five-image pilot](docs/generation_pilot.md).
 
 A fixed 300-image test sample has also produced all 600 paired descriptions.
 The first AI evaluation is provisional because a review found judge errors.
-A separate answer-extraction evaluation is incomplete; no final yes/no,
-exact-match or answer-F1 result is claimed yet. See the
+The user stopped a separate answer-extraction evaluation and authorized scoring
+its 410 completed responses. All 410 are scored; the matched 144-image subset
+scores 5.79% versus 10.18% yes/no accuracy, 0.22% versus 0.67% open exact match,
+and 2.75% versus 3.76% open-answer F1 (image only versus RAG). These are strict
+AI-extracted annotation proxies with known evaluator errors. See the
+[410-response report](docs/test_reader_evaluation_410.md) and
 [test evaluation status](docs/test_evaluation_status.md).
 
 ## Team
@@ -225,14 +229,18 @@ verified before evaluation. The original semantic-judge results and the
 twelve-pair [evaluation triage](docs/evaluation_triage.md) are preserved.
 The later AI reader extracts answers from each description without seeing
 the gold-answer fields. Python calculates normalized yes/no accuracy,
-open-answer exact match, word-overlap F1 and unknown-answer rates only when
-all 600 reader responses are complete. These are annotation-based proxies,
-with known AI extraction errors, rather than clinical accuracy.
+open-answer exact match, word-overlap F1 and unknown-answer rates. The original
+runner requires all 600 reader responses. The separate user-approved offline
+scorer includes the 410 completed responses and compares the 144 images with
+both conditions. The remaining 190 requests were cancelled. These are
+annotation-based proxies with known AI extraction errors, rather than clinical
+accuracy.
 
 Read the [test evaluation status](docs/test_evaluation_status.md),
 [semantic-judge protocol](docs/test_description_evaluation_protocol.md),
 [reader pilot](docs/description_reader_pilot.md) and
-[reader protocol](docs/test_reader_evaluation_protocol.md).
+[reader protocol](docs/test_reader_evaluation_protocol.md). The later scope
+amendment and scores are in the [410-response report](docs/test_reader_evaluation_410.md).
 
 Run the metric tests with:
 

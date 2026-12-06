@@ -11,7 +11,7 @@ requirements for this repository. Deadline: December 7, 2026, 11:59 PM Chicago.
 | Architecture and implementation choices | README diagram, frozen configuration and retrieval report | Use the same explanation in the video. |
 | Complete source code | Inference, experiments, evaluation, tests and promoted cleaning/audit source | Check the staged inventory and final repository contents. |
 | Installation and demo execution | Pinned main requirements and local CLI commands | Verify dataset/model bootstrap and a fresh-checkout replay; the original overlap-review artifacts are additional prerequisites. |
-| Evaluation methodology and results | Validation studies, partial retrieval review, provisional semantic test results and triage | Finish the accepted reader evaluation and publish its checked summary with limitations. |
+| Evaluation methodology and results | Validation studies, partial retrieval review, provisional semantic results and checked 410-response reader report | Use the approved stopped-study scope and limitations consistently in the final demo and submission. |
 | Separate AI_USAGE.md | Detailed tool/task/code/verification disclosure added | Review for completeness and resolve the assignment's restrictions with the instructor; disclosure is not permission. |
 | Actual running system in the video | `retrieve_image.py` and `describe_image.py` are implemented | Prepare representative inputs, verify commands, record the live implementation. Slides alone do not satisfy this requirement. |
 | Video introduces team, architecture, choices, results and limitations | Required content identified | Prepare the walkthrough and narration after final results are settled. |

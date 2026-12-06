@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-06T17:11:49.784494+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "response_count": 410,
+  "unique_images": 266,
+  "responses_by_mode": {
+    "rag": 193,
+    "image_only": 217
+  },
+  "qa_records": 2863,
+  "paired_images": 144,
+  "paired_responses": 288,
+  "unpaired_images": 122,
+  "all_completed_descriptive_metrics": {
+    "image_only": {
+      "questions": 1500,
+      "unknown_rate": 0.6793333333333333,
+      "yes_no": {
+        "questions": 845,
+        "exact_match": 0.05798816568047337,
+        "token_f1": 0.05798816568047337
+      },
+      "open": {
+        "questions": 655,
+        "exact_match": 0.0015267175572519084,
+        "token_f1": 0.028519919415801218
+      },
+      "all": {
+        "questions": 1500,
+        "exact_match": 0.03333333333333333,
+        "token_f1": 0.04512036481156655
+      }
+    },
+    "rag": {
+      "questions": 1363,
+      "unknown_rate": 0.6537050623624358,
+      "yes_no": {
+        "questions": 755,
+        "exact_match": 0.10860927152317881,
+        "token_f1": 0.10860927152317881
+      },
+      "open": {
+        "questions": 608,
+        "exact_match": 0.006578947368421052,
+        "token_f1": 0.03689381311758568
+      },
+      "all": {
+        "questions": 1363,
+        "exact_match": 0.06309611151870873,
+        "token_f1": 0.07661881025347919
+      }
+    }
+  },
+  "paired_comparison_metrics": {
+    "image_only": {
+      "questions": 1017,
+      "unknown_rate": 0.6745329400196657,
+      "yes_no": {
+        "questions": 570,
+        "exact_match": 0.05789473684210526,
+        "token_f1": 0.05789473684210526
+      },
+      "open": {
+        "questions": 447,
+        "exact_match": 0.0022371364653243847,
+        "token_f1": 0.02748528707979292
+      },
+      "all": {
+        "questions": 1017,
+        "exact_match": 0.03343166175024582,
+        "token_f1": 0.04452893148934853
+      }
+    },
+    "rag": {
+      "questions": 1017,
+      "unknown_rate": 0.6519174041297935,
+      "yes_no": {
+        "questions": 570,
+        "exact_match": 0.10175438596491228,
+        "token_f1": 0.10175438596491228
+      },
+      "open": {
+        "questions": 447,
+        "exact_match": 0.006711409395973154,
+        "token_f1": 0.037569248629771464
+      },
+      "all": {
+        "questions": 1017,
+        "exact_match": 0.0599803343166175,
+        "token_f1": 0.073543219407579
+      }
+    }
+  },
+  "invalid_binary_answer_forms": 19,
+  "requests_with_literal_warnings": 9,
+  "api_requests_during_scoring": 0,
+  "remaining_190_run": false,
+  "all_410_verified": true,
+  "original_600_descriptions_unchanged": true,
+  "answers_repaired": false,
+  "human_validation": false,
+  "not_the_complete_300_image_test_study": true,
+  "interpretation": "AI-extracted annotation-based description usefulness, not clinical accuracy. The stopped sample is not random; unpaired all-completed metrics have different image cohorts. Only the paired subset is a matched comparison. Known reader semantic errors are not corrected.",
+  "status": "user_approved_stopped_410_response_study",
+  "source": "data/test_reader_evaluation_300/comparison_410/summary.json",
+  "source_sha256": "71b914f6bb6579d71763978cd0a894775cdb1147393807b98a96b35d6e9e54c1",
+  "report": "docs/test_reader_evaluation_410.md"
+}
