@@ -245,12 +245,6 @@ Read the [test evaluation status](docs/test_evaluation_status.md),
 [reader protocol](docs/test_reader_evaluation_protocol.md). The later scope
 amendment and scores are in the [410-response report](docs/test_reader_evaluation_410.md).
 
-Run the metric tests with:
-
-```bash
-.venv/bin/python -m unittest discover -s tests -v
-```
-
 ## Academic Integrity and LLM Usage
 
 All submitted work must be original.

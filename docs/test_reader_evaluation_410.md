@@ -56,4 +56,4 @@ This offline command requires existing artifacts and exactly 410 completed main 
 
 Local outputs are in `data/test_reader_evaluation_300/comparison_410/`: `scoring_plan.json`, per-question `answers.json` and `answers.csv`, `summary.json` and `verification.json`. Each score row marks its matched-comparison membership. The small export is [results/test_reader_evaluation_410.json](../results/test_reader_evaluation_410.json).
 
-The offline suite passes 84 tests. New tests verify cohort separation, unknown denominators, duplicate rejection and paired target consistency. All 410 cached answers remain unchanged. The remaining 190 requests are cancelled.
+All 410 cached answers remain unchanged. The remaining 190 requests are cancelled.

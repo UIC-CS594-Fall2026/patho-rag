@@ -440,7 +440,7 @@ def prepare():
     repeat_cases = random.Random(SEED + 2).sample([c["case"] for c in cases], 10)
     controls = [SOURCE / "verification.json", SOURCE / "plan.json", test_file, clean / "row_map.csv",
                 clean / "manifest.json", ROOT / "scripts/judge_test_descriptions.py", ROOT / "scripts/score_generation.py",
-                ROOT / "tests/test_description_judging.py", ROOT / "docs/test_description_evaluation_protocol.md"]
+                ROOT / "docs/test_description_evaluation_protocol.md"]
     inputs.update({str(p.relative_to(ROOT)): digest(p) for p in controls})
     plan = {"created_at_utc": now(), "authorization": "User approved the discussed semantic evaluation after collecting all 600 outputs.",
             "model": DEFAULT_MODEL, "seed": SEED, "cases": cases, "jobs": jobs, "input_sha256": inputs,

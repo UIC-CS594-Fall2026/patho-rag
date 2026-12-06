@@ -159,7 +159,7 @@ def prepare():
         path = OUT / 'prepared' / f"{job['name']}.json"
         save_json(path, job.pop('request'))
         hashes[str(path.relative_to(ROOT))] = digest(path)
-    sources = [ROOT / 'scripts/evaluate_description_reader.py', ROOT / 'tests/test_description_reader.py',
+    sources = [ROOT / 'scripts/evaluate_description_reader.py',
                ROOT / 'docs/description_reader_pilot_protocol.md', annotation_path,
                ROOT / 'data/generation_evaluation_50/plan.json', ROOT / 'data/generation_evaluation_50/verification.json']
     for case in cases:
@@ -174,7 +174,7 @@ def prepare():
             'scope': 'Ten validation pairs only; no automatic expansion or prompt retuning.',
             'interpretation': 'Extractive description-to-QA usefulness proxy, not clinical accuracy. Unknown is scored incorrect and reported separately. Lexical scoring misses synonyms. Reader and generator share a model/provider.'}
     save_json(OUT / 'plan.json', plan)
-    for path in sources[:3]:
+    for path in sources[:2]:
         (OUT / 'source_snapshots' / path.name).write_bytes(path.read_bytes())
     save_json(OUT / 'status.json', {'state': 'prepared', 'main_requests': 30, 'calibration_requests': 6})
     print('Prepared 30 isolated reader requests and six calibration requests for ten validation pairs.', flush=True)

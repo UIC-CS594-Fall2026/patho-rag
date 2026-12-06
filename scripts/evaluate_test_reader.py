@@ -96,7 +96,7 @@ def prepare():
             raise ValueError('Request allocation is wrong.')
     files = list((OUT / 'prepared').glob('*.json')) + [Path(__file__),
         ROOT / 'scripts/evaluate_description_reader.py', ROOT / 'scripts/describe_image.py',
-        ROOT / 'scripts/collect_test_responses.py', ROOT / 'tests/test_test_reader.py',
+        ROOT / 'scripts/collect_test_responses.py',
         ROOT / 'docs/test_reader_evaluation_protocol.md', test_path, clean / 'row_map.csv',
         SOURCE / 'plan.json', SOURCE / 'verification.json']
     hashes.update({str(path.relative_to(ROOT)): digest(path) for path in files})

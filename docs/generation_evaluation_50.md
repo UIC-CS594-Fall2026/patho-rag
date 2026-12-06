@@ -123,6 +123,5 @@ The backup is `data/experiment_archive/generation_evaluation_50.zip`.
 
 `scripts/evaluate_generation.py` implements preparation, rate control, bounded
 recovery and the verification gate. `scripts/score_generation.py` refuses to score
-until all 100 outputs pass. Their offline tests cover request integrity, incomplete
-responses, budget limits, cooldowns and lexical-score boundaries. Completed
+until all 100 outputs pass. Completed
 experiment outputs must not be overwritten or deleted to rerun the study.
