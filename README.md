@@ -177,6 +177,54 @@ A backup of prior result files and code, with checksums, is recorded in
 `data/multiview_comparison/preservation.json` and stored in
 `data/experiment_archive/`.
 
+## Retrieval Evaluation
+
+`scripts/review_multiview.py prepare` combines the six methods' top-five
+references for the existing 40-query development review. It preserves earlier
+annotations and prepares unreviewed pairs for explicit assessment.
+`scripts/review_multiview.py evaluate` requires a label for every pooled pair
+before reporting development metrics. These labels are annotation-based AI
+proxies, not expert clinical ground truth.
+
+For a separate review covering all 832 validation queries, use:
+
+```bash
+.venv/bin/python scripts/evaluate_full_validation.py prepare
+```
+
+Preparation requires the saved rankings, offline validation annotations and
+known-overlap manifests under `data/`. It checks image hashes, Q/A links and
+query coverage, then prepares 13,397 distinct query/reference pairs, a shared
+rubric, blinded pair records, and human-audit and order-swap templates.
+It does not call a model or automatically assign labels.
+
+The original 659 development judgments remain separate from image-aware
+assessments. Validation Q/A are used only for evaluation, never for retrieval.
+The test split is not evaluated.
+
+After every required pair has a valid image-aware assessment, scoring is:
+
+```bash
+.venv/bin/python scripts/evaluate_full_validation.py evaluate
+```
+
+Scoring refuses incomplete judgments. It supports strong and partial-or-strong
+precision and success rates, uncertain and potentially misleading rates, and
+pool-relative nDCG@5 with explicit unknown-label completion bounds. These bounds
+are not confidence intervals or measures of assessor accuracy. Model judgments
+remain provisional until a genuine human audit is completed.
+
+The later conversational review was stopped at 3,008 of 13,397 pairs. It is
+stored separately under `data/full_validation_evaluation/conversation_review/`.
+It does not supply complete full-validation metrics. No model judge starts as
+part of the scripts above.
+
+Run the metric tests with:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
 ## Project Documentation
 
 Each team should update this README with:
