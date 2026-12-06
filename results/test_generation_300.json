@@ -1,0 +1,30 @@
+{
+  "paired_images": 300,
+  "completed_responses": 600,
+  "all_responses_stop_normally": true,
+  "all_payloads_match_frozen_requests": true,
+  "all_pairs_use_same_image_model_prompt_and_project": true,
+  "response_model_version": "gemini-3.5-flash-lite",
+  "projects": {
+    "project_1": {
+      "completed_responses": 300,
+      "attempts": 300,
+      "preserved_transient_failures": 0,
+      "minimum_start_gap_seconds": 5.100322246551514,
+      "maximum_rolling_minute_attempts": 12
+    },
+    "project_2": {
+      "completed_responses": 300,
+      "attempts": 300,
+      "preserved_transient_failures": 0,
+      "minimum_start_gap_seconds": 5.100297212600708,
+      "maximum_rolling_minute_attempts": 12
+    }
+  },
+  "source": "data/final_test_collection_300/verification.json",
+  "source_sha256": "0d01703b8f30064297ae3436b82da29f51c4e4e68bc3657a83f138f555d9d457",
+  "freeze_id": "patho-rag-v1",
+  "selection_seed": 20261211,
+  "scope": "Fixed overlap-screened sample of 300 of 858 test images; not all test images.",
+  "no_new_generation_during_repository_review": true
+}

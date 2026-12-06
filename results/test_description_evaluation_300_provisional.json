@@ -1,0 +1,157 @@
+{
+  "images": 300,
+  "descriptions": 600,
+  "model": "gemini-3-flash-preview",
+  "primary_metrics": {
+    "correct_fact_coverage": {
+      "images_scored": 300,
+      "image_only_mean": 0.2581322751322751,
+      "rag_mean": 0.30538095238095236,
+      "paired_mean_difference": 0.04724867724867725,
+      "paired_image_bootstrap_95_interval": [
+        0.01793373015873016,
+        0.07634242724867724
+      ],
+      "rag_higher": 67,
+      "tied": 204,
+      "rag_lower": 29
+    },
+    "contradiction_rate": {
+      "images_scored": 300,
+      "image_only_mean": 0.037281746031746034,
+      "rag_mean": 0.03771296296296297,
+      "paired_mean_difference": 0.00043121693121693115,
+      "paired_image_bootstrap_95_interval": [
+        -0.014484854497354496,
+        0.015503373015872996
+      ],
+      "rag_higher": 11,
+      "tied": 278,
+      "rag_lower": 11
+    },
+    "omission_rate": {
+      "images_scored": 300,
+      "image_only_mean": 0.49707142857142855,
+      "rag_mean": 0.46601190476190474,
+      "paired_mean_difference": -0.03105952380952381,
+      "paired_image_bootstrap_95_interval": [
+        -0.048514054232804235,
+        -0.013145932539682555
+      ],
+      "rag_higher": 19,
+      "tied": 235,
+      "rag_lower": 46
+    },
+    "uncertain_fact_rate": {
+      "images_scored": 300,
+      "image_only_mean": 0.2075145502645503,
+      "rag_mean": 0.19089417989417992,
+      "paired_mean_difference": -0.016620370370370372,
+      "paired_image_bootstrap_95_interval": [
+        -0.042550462962962964,
+        0.010759722222222221
+      ],
+      "rag_higher": 37,
+      "tied": 205,
+      "rag_lower": 58
+    },
+    "unverified_claim_rate": {
+      "images_scored": 300,
+      "image_only_mean": 0.7079854497354496,
+      "rag_mean": 0.6366269841269842,
+      "paired_mean_difference": -0.07135846560846561,
+      "paired_image_bootstrap_95_interval": [
+        -0.091285582010582,
+        -0.052085846560846576
+      ],
+      "rag_higher": 51,
+      "tied": 102,
+      "rag_lower": 147
+    }
+  },
+  "secondary_lexical_metrics": {
+    "open_answer_phrase_coverage": {
+      "images_scored": 297,
+      "image_only_mean": 0.14460745016300572,
+      "rag_mean": 0.22566939233605898,
+      "paired_mean_difference": 0.08106194217305329,
+      "paired_image_bootstrap_95_interval": [
+        0.05042441611886055,
+        0.11121192079525409
+      ],
+      "rag_higher": 74,
+      "tied": 207,
+      "rag_lower": 16
+    },
+    "open_answer_token_precision": {
+      "images_scored": 297,
+      "image_only_mean": 0.02855587972552216,
+      "rag_mean": 0.036988793999882294,
+      "paired_mean_difference": 0.008432914274360133,
+      "paired_image_bootstrap_95_interval": [
+        0.005859813791712148,
+        0.010994412946865062
+      ],
+      "rag_higher": 164,
+      "tied": 42,
+      "rag_lower": 91
+    },
+    "open_answer_token_recall": {
+      "images_scored": 297,
+      "image_only_mean": 0.2962346003776563,
+      "rag_mean": 0.3799754635325514,
+      "paired_mean_difference": 0.08374086315489512,
+      "paired_image_bootstrap_95_interval": [
+        0.052980310231928576,
+        0.11315723925550518
+      ],
+      "rag_higher": 114,
+      "tied": 128,
+      "rag_lower": 55
+    },
+    "open_answer_token_f1": {
+      "images_scored": 297,
+      "image_only_mean": 0.049717494029083154,
+      "rag_mean": 0.06432098267937099,
+      "paired_mean_difference": 0.014603488650287835,
+      "paired_image_bootstrap_95_interval": [
+        0.01022081432688744,
+        0.018911283615111393
+      ],
+      "rag_higher": 164,
+      "tied": 42,
+      "rag_lower": 91
+    }
+  },
+  "paired_outcomes": {
+    "tie": 193,
+    "rag_loss": 35,
+    "rag_win": 71,
+    "mixed_tradeoff": 1
+  },
+  "original_qa_rows": 2046,
+  "judge_protocol_version": 3,
+  "validator_revision": "3.2",
+  "assistant_spot_check": {
+    "image_pairs": 12,
+    "qa_side_comparisons": 192,
+    "all_label_agreement": 0.5260416666666666,
+    "assistant_clear_label_comparisons": 106,
+    "agreement_on_assistant_clear_labels": 0.6509433962264151,
+    "review_type": "Blinded-label AI spot check, not human/pathologist validation",
+    "limitations": "Some input descriptions and invalid claim-output examples were already inspected during judge debugging. Natural R citations can reveal a likely retrieval condition. Compound-fact versus individual-QA grouping can produce legitimate differences. Uncertain judgments are deliberately conservative. This is not independent human ground truth.",
+    "independent_human_review_completed": false
+  },
+  "order_reversal_check": {
+    "image_pairs": 10,
+    "qa_label_comparisons": 146,
+    "agreement": 0.726027397260274,
+    "interpretation": "Same-model order/repeat sensitivity, not independent human validation. Q/A restatements are counted separately here only."
+  },
+  "expert_or_independent_human_validation": false,
+  "status": "provisional_due_to_documented_evaluator_errors",
+  "source": "data/test_description_evaluation_300/comparison/summary.json",
+  "source_sha256": "d6e6c5160eb77799eb3ccf3afb740717d3f19850f269eaa07543a2840cbfd823",
+  "triage_report": "docs/evaluation_triage.md",
+  "interpretation": "Same-vendor annotation-grounded AI judgments, not clinical accuracy. Original scores were preserved after triage; no proposed corrections applied."
+}

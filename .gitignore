@@ -151,6 +151,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -222,3 +224,6 @@ __marimo__/
 # Local datasets and generated data
 /data/*
 !/data/README.md
+
+# Local desktop metadata
+.DS_Store

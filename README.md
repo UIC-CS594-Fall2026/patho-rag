@@ -11,13 +11,56 @@ annotations can help a system describe a new image. The input is an image;
 retrieval returns distinct training images with their original Q/A pairs.
 Embedding models use frozen pretrained weights, without fine-tuning.
 
-The retrieval experiments are complete. **BiomedCLIP global + local** is our
-working retriever. Single-image retrieval and Gemini description generation
-are implemented. A 50-image validation comparison completed and verified all
+All six retrieval runs are complete; relevance judging remains partial.
+**BiomedCLIP global + local** is the frozen working retriever. Single-image
+retrieval and Gemini description generation are implemented. A 50-image
+validation comparison completed and verified all
 100 descriptions before scoring. Retrieval increased literal annotation overlap,
 but a ten-case AI review found both useful additions and misleading reference
 diagnoses. See the [50-image study](docs/generation_evaluation_50.md) and the
 earlier [five-image pilot](docs/generation_pilot.md).
+
+A fixed 300-image test sample has also produced all 600 paired descriptions.
+The first AI evaluation is provisional because a review found judge errors.
+A separate answer-extraction evaluation is incomplete; no final yes/no,
+exact-match or answer-F1 result is claimed yet. See the
+[test evaluation status](docs/test_evaluation_status.md).
+
+## Team
+
+This is a solo project by **Neeraj Vijayakumar Pattanashetti**, UIN **676501525**.
+Responsibilities include project decisions, dataset-cleaning scope, experiment
+selection, evaluation decisions, interpretation and final submission. Code,
+documentation and reviews were developed with substantial AI assistance,
+described in [AI_USAGE.md](AI_USAGE.md).
+
+## Architecture
+
+```mermaid
+flowchart TD
+    T[Training images and original Q/A] --> E[Frozen BiomedCLIP encoder]
+    E -->|Training vectors| V[Local Qdrant]
+    Q[New query image] --> E
+    E -->|Query vectors| S[Global and local similarity search]
+    V --> S
+    S -->|Top five distinct references and Q/A| G[Gemini description generator]
+    Q -->|Complete query image| G
+    G --> D[Generated description]
+```
+
+The encoder makes one padded whole-image view and three geometric detail
+crops. Each produces a normalized 512-dimensional vector. Qdrant stores
+10,396 vectors across 2,599 original training-image points, with the original
+Q/A in each point's payload. There is no separate relational annotation
+database in the implemented system.
+
+Retrieval scores each reference using equal weights for whole-image cosine
+and the mean best reference-crop cosine for each query crop. Local matches
+can reuse the same reference crop. Gemini receives the complete query image
+and retrieved Q/A text; it receives no reference images. The comparison
+baseline uses the same generator and query image with no retrieved Q/A.
+The exact model revisions, preprocessing, prompts and checksums are in the
+[frozen configuration](configs/frozen_system_v1.json).
 
 ## Data and Storage
 
@@ -70,6 +113,13 @@ See [experiment settings and prerequisites](docs/retrieval_experiments.md).
 Completed outputs and experimental collections are protected against overwrite;
 do not rerun this sequence over the existing completed runs.
 
+The existing cleaning and audit source is now under
+[`scripts/data_audit/`](scripts/data_audit/README.md), with the pinned upstream
+file manifest in [`configs/dataset_source.json`](configs/dataset_source.json).
+A fresh checkout still needs the original dataset, model checkpoints and
+reviewed overlap artifacts. A complete clean-machine replay has not yet been
+verified; the commands above describe the existing local workflow.
+
 ## Retrieve References for One Image
 
 With the cached model and selected Qdrant collection available, run:
@@ -97,6 +147,8 @@ keeping the model loaded. Call `close()` when finished to release Qdrant.
 Set `GEMINI_API_KEY` in your environment or the repository's ignored `.env`
 file. Keep the key out of source code and Git. The generator uses the Gemini
 REST API, so no additional SDK is required.
+Use [.env.example](.env.example) for the variable names. Two-project evaluation
+also uses `GEMINI_API_KEY_2`; single-image generation only needs the first key.
 
 ```bash
 .venv/bin/python scripts/describe_image.py /path/to/image.jpg --output-dir data/generation_queries/query_001_rag
@@ -139,13 +191,14 @@ The five-image pilot and the larger 50-image study are saved separately.
 The latter used the unchanged generator and retriever on 50 newly sampled
 validation images. All 100 responses passed completion and input-integrity
 checks before comparison. These studies do not establish clinical accuracy.
-Final test-set evaluation remains pending.
+The later test study reused this frozen system; see the status below.
 
 ## Results and Evaluation
 
 All six approaches indexed 2,599 training images and retrieved references for
-all 832 validation images. Retrieval did not use validation answers. The test
-split was not evaluated.
+all 832 validation images. Retrieval did not use validation answers. This
+six-method comparison was a validation experiment; it did not compare all six
+retrievers on the test split.
 
 Two reviews are saved separately:
 
@@ -160,10 +213,26 @@ BiomedCLIP global + local had the highest related-or-strong share in the partial
 review, but the evidence does not establish a definitive winning method.
 Both reviews use AI judgments; expert clinical validation remains pending.
 
-The evaluation tools prepare review pools and calculate metrics from explicit
-saved labels. They do not start a model judge or review agents automatically.
-Full-validation scoring refuses incomplete judgment sets. Evaluation commands
-and local output locations are documented in the experiment notes.
+The retrieval review tools prepare pools and calculate metrics from explicit
+saved labels. Full-validation scoring refuses incomplete judgment sets.
+The separate generation-evaluation tools can call Gemini when their explicit
+`run` action is used. They save requests, raw responses, errors and provenance.
+Do not start a second runner against an existing live experiment directory.
+
+The fixed test study covers 300 images from the 858-image test split, with
+one image-only and one RAG description per image. All 600 descriptions were
+verified before evaluation. The original semantic-judge results and the
+twelve-pair [evaluation triage](docs/evaluation_triage.md) are preserved.
+The later AI reader extracts answers from each description without seeing
+the gold-answer fields. Python calculates normalized yes/no accuracy,
+open-answer exact match, word-overlap F1 and unknown-answer rates only when
+all 600 reader responses are complete. These are annotation-based proxies,
+with known AI extraction errors, rather than clinical accuracy.
+
+Read the [test evaluation status](docs/test_evaluation_status.md),
+[semantic-judge protocol](docs/test_description_evaluation_protocol.md),
+[reader pilot](docs/description_reader_pilot.md) and
+[reader protocol](docs/test_reader_evaluation_protocol.md).
 
 Run the metric tests with:
 
@@ -173,8 +242,14 @@ Run the metric tests with:
 
 ## Project Documentation
 
-Team members and responsibilities, the generation architecture, and final
-end-to-end results will be documented as those stages are completed.
+The [repository inventory](docs/repository_inventory.md) explains the code,
+documentation and local-only artifacts. The
+[submission checklist](docs/submission_checklist.md) separates completed work
+from the remaining setup verification, evaluation and video work.
+
+The recorded video demonstration is not yet available. Its accessible link
+must be added here before submission. The demonstration must show the actual
+implementation running, together with results and limitations.
 
 ## Academic Integrity and LLM Usage
 
@@ -183,3 +258,5 @@ All submitted work must be original.
 Students must explicitly document how they used LLMs. LLMs may be used to understand concepts, locate and understand papers, and assist with syntax-level issues. LLM-generated algorithm designs and vibe coding are not permitted.
 
 Refer to the course syllabus and slides for the complete academic integrity and late-submission policies.
+The project-specific disclosure is in [AI_USAGE.md](AI_USAGE.md). Disclosure
+does not by itself establish compliance with the course's restrictions.

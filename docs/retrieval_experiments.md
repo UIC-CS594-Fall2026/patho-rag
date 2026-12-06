@@ -1,5 +1,10 @@
 # Retrieval experiments and working decision
 
+This report describes the validation retrieval-selection stage. Later frozen
+generation and test studies are documented in
+[test evaluation status](test_evaluation_status.md); historical references to
+the untouched test split below describe this earlier experiment only.
+
 ## Scope
 
 All six approaches used the same cleaned training index: 2,599 unique images with 17,971 original Q/A pairs. Retrieval ran for all 832 validation images, using images only. Validation answers were not supplied to the retrievers. Test images and answers were not evaluated. All encoder weights stayed frozen.

@@ -1,0 +1,39 @@
+{
+  "main_requests_completed": 27,
+  "main_requests_planned": 30,
+  "missing_requests": [
+    "case_32_blank",
+    "case_08_blank",
+    "case_34_image_only"
+  ],
+  "answer_records_saved": 203,
+  "answered_records_reviewed": 49,
+  "review_categories": {
+    "no_clear_local_evidence_issue": 42,
+    "unknown_not_individually_validated": 93,
+    "clear_issue": 5,
+    "blank_unknown": 60,
+    "clear_omission": 1,
+    "uncertainty_review": 2
+  },
+  "condition_counts": {
+    "image_only": {
+      "answered": 21,
+      "unknown": 47
+    },
+    "rag": {
+      "answered": 28,
+      "unknown": 47
+    },
+    "blank": {
+      "answered": 0,
+      "unknown": 60
+    }
+  },
+  "formal_comparison_run": false,
+  "human_or_expert_review": false,
+  "status": "incomplete_pilot_with_known_semantic_errors",
+  "source": "data/description_reader_pilot_10/reader_review/summary.json",
+  "source_sha256": "1a48394423182f49f437f98e0ca7d3a51aecbb00997c50036c4a63e2863a39c4",
+  "subsequent_decision": "User accepted AI extraction limitations and authorized a separate 300-image test-reader evaluation. No final reader results are exported here."
+}
