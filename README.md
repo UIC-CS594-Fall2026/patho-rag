@@ -244,13 +244,3 @@ Read the [test evaluation status](docs/test_evaluation_status.md),
 [reader pilot](docs/description_reader_pilot.md) and
 [reader protocol](docs/test_reader_evaluation_protocol.md). The later scope
 amendment and scores are in the [410-response report](docs/test_reader_evaluation_410.md).
-
-## Academic Integrity and LLM Usage
-
-All submitted work must be original.
-
-Students must explicitly document how they used LLMs. LLMs may be used to understand concepts, locate and understand papers, and assist with syntax-level issues. LLM-generated algorithm designs and vibe coding are not permitted.
-
-Refer to the course syllabus and slides for the complete academic integrity and late-submission policies.
-The project-specific disclosure is in [AI_USAGE.md](AI_USAGE.md). Disclosure
-does not by itself establish compliance with the course's restrictions.
