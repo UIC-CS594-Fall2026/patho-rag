@@ -12,8 +12,9 @@ retrieval returns distinct training images with their original Q/A pairs.
 Embedding models use frozen pretrained weights, without fine-tuning.
 
 The retrieval experiments are complete. **BiomedCLIP global + local** is our
-working choice for the next stage. Description generation and the comparison
-with a no-retrieval generator have not been implemented yet.
+working retriever. Single-image retrieval and Gemini description generation
+are implemented. The with-retrieval versus image-only generation comparison
+has not been run yet.
 
 ## Data and Storage
 
@@ -87,6 +88,54 @@ Similarity scores measure embedding matches, not diagnostic confidence.
 
 The `ImageRetriever` class can be reused for multiple queries in one process,
 keeping the model loaded. Call `close()` when finished to release Qdrant.
+
+## Generate a Description with Gemini
+
+Set `GEMINI_API_KEY` in your environment or the repository's ignored `.env`
+file. Keep the key out of source code and Git. The generator uses the Gemini
+REST API, so no additional SDK is required.
+
+```bash
+.venv/bin/python scripts/describe_image.py /path/to/image.jpg --output-dir data/generation_queries/query_001_rag
+```
+
+The default model is `gemini-3.5-flash-lite`, with temperature 0, minimal
+thinking and a 768-token output limit. One command attempts one generation
+request. There are no automatic retries or model fallbacks. API availability,
+quotas and billing depend on the selected model and your Google project.
+
+Gemini receives the complete EXIF-oriented RGB query image and the original
+Q/A text for five retrieved training references. Reference images, local
+file paths and similarity scores are not sent. Validation answers are not
+loaded or supplied. The prompt treats reference annotations as fallible
+context about other images and asks for a cautious, concise description.
+
+To reuse a retrieval result, add `--retrieval-json` with the JSON file saved
+by `retrieve_image.py`. The generator checks the query image hash, selected
+model metadata, distinct reference IDs and original training Q/A before use.
+
+For the image-only baseline, use the same image and a separate output folder:
+
+```bash
+.venv/bin/python scripts/describe_image.py /path/to/image.jpg --without-retrieval --output-dir data/generation_queries/query_001_image_only
+```
+
+Both modes use the same description instructions and generation settings;
+only the reference context changes. Temperature 0 does not guarantee identical
+responses across requests. `--dry-run` prepares the request without calling
+Gemini or requiring a key. `--model` and `--max-output-tokens` allow explicit
+changes; an alternative model must support the configured thinking level.
+
+Each new output directory preserves the request, settings, script snapshot,
+retrieval evidence when present, raw response, description and token usage.
+Errors are saved without the key. Existing output directories are never
+overwritten. A completed response must have a normal stop reason; blocked or
+truncated responses remain available for inspection and are not retried.
+
+The first live smoke test completed one retrieval-augmented request on a
+validation image. This confirms connectivity, not description quality or a
+benefit from retrieval. The paired generation comparison and final test-set
+evaluation remain pending.
 
 ## Results and Evaluation
 
