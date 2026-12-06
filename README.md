@@ -30,7 +30,8 @@ AI-extracted annotation proxies with known evaluator errors. See the
 [410-response report](docs/test_reader_evaluation_410.md) and
 [test evaluation status](docs/test_evaluation_status.md).
 
-# Video demo link: https://drive.google.com/drive/folders/1-47wILsTgyAH-aUDCa2MAj-DOD5D5YSg?usp=sharing 
+# Video demo link: 
+https://drive.google.com/drive/folders/1-47wILsTgyAH-aUDCa2MAj-DOD5D5YSg?usp=sharing 
 
 ## Team
 
