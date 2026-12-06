@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STATIC = ROOT / 'web_demo'
+STATIC = ROOT / 'web_app'
 OUTPUT = ROOT / 'data/demo_web'
 MAX_UPLOAD = 10 * 1024 * 1024
 METHODS = {
