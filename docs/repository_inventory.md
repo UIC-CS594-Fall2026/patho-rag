@@ -17,6 +17,7 @@ finished.
 | `scripts/sample_retrieval.py`, `embed_and_retrieve.py` | Keep | Functional sample and full PLIP baseline used in the comparisons. |
 | `scripts/compare_retrieval.py`, `compare_multiview.py` | Keep | Reproduce the six documented retrieval approaches and selected representation. |
 | `scripts/retrieve_image.py`, `describe_image.py` | Keep unchanged | Actual single-image inference and demonstration entry points. |
+| `scripts/demo_web.py`, `web_demo/` | Add | Local walkthrough website that calls the existing inference CLIs and displays verified results. |
 | `scripts/review_multiview.py`, `evaluate_full_validation.py` | Keep | Review-pool preparation and explicit-label metric calculation. |
 | `scripts/compare_generation.py`, `evaluate_generation.py`, `score_generation.py` | Keep | Five-image pilot and verified 50-image baseline comparison. |
 | `scripts/collect_test_responses.py` | Add | Frozen 300-image paired collection and verification. |

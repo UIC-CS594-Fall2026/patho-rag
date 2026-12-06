@@ -258,10 +258,6 @@ documentation and local-only artifacts. The
 [submission checklist](docs/submission_checklist.md) separates completed work
 from the remaining setup verification, evaluation and video work.
 
-The recorded video demonstration is not yet available. Its accessible link
-must be added here before submission. The demonstration must show the actual
-implementation running, together with results and limitations.
-
 ## Academic Integrity and LLM Usage
 
 All submitted work must be original.
