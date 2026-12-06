@@ -1,0 +1,7 @@
+method,queries,top5_slots,strong_matches,partial_matches,uncertain_matches,strong_precision_at_5_lower,strong_precision_at_5_upper,related_precision_at_5_lower,related_precision_at_5_upper,strong_success_at_5_lower,strong_success_at_5_upper
+plip_crop,40,200,15,45,13,0.075,0.14,0.3,0.365,0.275,0.4
+plip_pad,40,200,15,32,9,0.075,0.12,0.235,0.28,0.275,0.35
+biomedclip_crop,40,200,20,49,16,0.1,0.18,0.345,0.425,0.375,0.525
+plip20_biomedclip_rerank,40,200,19,52,12,0.095,0.155,0.355,0.415,0.35,0.45
+plip_global_local,40,200,18,48,13,0.09,0.155,0.33,0.395,0.325,0.45
+biomedclip_global_local,40,200,22,54,15,0.11,0.185,0.38,0.455,0.35,0.55

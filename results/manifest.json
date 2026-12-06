@@ -1,0 +1,59 @@
+{
+  "purpose": "Source references for small tracked result summaries; raw data and judgments remain local",
+  "selected_method": "biomedclip_global_local",
+  "selection_status": "Practical working choice based on preliminary evidence, not a proven best method",
+  "training_images": 2599,
+  "training_qa_rows": 17971,
+  "validation_images": 832,
+  "test_evaluated": false,
+  "development_review": {
+    "queries": 40,
+    "unique_pooled_pairs": 659,
+    "assessment": "One ChatGPT assessor; annotation-based development proxy, not expert clinical ground truth",
+    "source": "data/multiview_comparison/analysis/metrics.json",
+    "sha256": "dfaf0a93b5b1040734f4ceae0e6ae8dd659551039c0923403e0c6bc76b2b8528"
+  },
+  "partial_image_review": {
+    "reviewed_pairs": 3008,
+    "required_pairs": 13397,
+    "remaining_pairs": 10389,
+    "queries_with_any_review": 810,
+    "queries_with_complete_top5_in_all_six": 0,
+    "human_audit_complete": false,
+    "full_validation_metrics_complete": false,
+    "source": "data/full_validation_evaluation/conversation_review/pilot_3008/summary.json",
+    "sha256": "9de8bbeb1b821726490ee534e4e0b4f9294ea739e0627cb62408803949bb754c",
+    "input_sha256": {
+      "data/full_validation_evaluation/conversation_review/batch_0001/judgments.jsonl": "59f85819247799e0ec4218c15594bcb8227ce771f7b0f58e570b618e29f9bd04",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_1/judgments.jsonl": "a331b71e88a96cebd7af9773ea3a8fbf2b7480fe02c9fcf91cd3c61272cd721a",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_2/judgments.jsonl": "e2510862c2f7e6edb939a76a628450df61d2ace1494e8a66bd32e2f4dd7323af",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_3/judgments.jsonl": "0d213c825d599bcb7999685e34c5a9a80e0e828987a16f3632572962cf343fee",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_4/judgments.jsonl": "88caf5f0e4ff09e4683846b55b43204ef0da39948c7baf5de0d0ed9a6248799e",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_5/judgments.jsonl": "2d32b2d65ff0fcbad1cda394d3f65014b63039fafe7d08ee38a61f0eb1c404f8",
+      "data/full_validation_evaluation/conversation_review/shards/reviewer_6/judgments.jsonl": "d19e984cd3a894ba68596559c992b57d3219a1e318312880fb40d62265b87e01",
+      "data/full_validation_evaluation/rankings.jsonl": "5f74d04151b4aacaf4a58db422582f4ad280fa7c3ac4c6108fcfe033e1e5cdd0",
+      "data/full_validation_evaluation/pairs.jsonl": "0ccac2b0f7c868facea57d4ddf68914d543d0f8f298cfb76276ac5db4975d721",
+      "data/full_validation_evaluation/judge_prompt.txt": "7df0302e33c7ecc4822b359c5bfdf3ecc21d93f87779bf2938d57fb022d124c5"
+    }
+  },
+  "model_revisions": {
+    "plip": {
+      "model": "vinid/plip",
+      "revision": "67ade53ddd32195868f422585f72698ef5d15094",
+      "weights_sha256": "98a7f8d2a1f4a8fc8f6dedb3a16ff7efbe02a7ef67c93904c80bca9767c69630"
+    },
+    "biomedclip": {
+      "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+      "revision": "9f341de24bfb00180f1b847274256e9b65a3a32e",
+      "weights_sha256": "52cc993c5c5ff962bd0c60931874bc001e7e9b41666a385530f4a036294576be"
+    }
+  },
+  "model_settings_source": {
+    "path": "data/multiview_comparison/summary.json",
+    "sha256": "d9969a6a902ee789f927d3b3b419ff6be46db056d531e585cca0b1a40dbd4782"
+  },
+  "csv_sha256": {
+    "results/retrieval_review_3008.csv": "9d0c8e71e62520225e6e4f6fe78aa6cf0af883beb08d231ec359c69c32a8a7f5",
+    "results/development_review_40.csv": "e85d15bbdee33a95ae94e38af906b0c10d58ade8975fc29bda35746d84918b33"
+  }
+}
