@@ -66,6 +66,28 @@ See [experiment settings and prerequisites](docs/retrieval_experiments.md).
 Completed outputs and experimental collections are protected against overwrite;
 do not rerun this sequence over the existing completed runs.
 
+## Retrieve References for One Image
+
+With the cached model and selected Qdrant collection available, run:
+
+```bash
+.venv/bin/python scripts/retrieve_image.py /path/to/image.jpg --output data/retrieval_queries/query_001.json
+```
+
+This embeds the input image's whole-image view and three local crops, then
+returns five distinct training images using the saved global/local scoring
+rule. Each result includes its image path, combined and component scores, and
+original Q/A pairs with provenance. Reference image paths are relative to the
+repository root. The JSON also flags exact image-byte overlap with training.
+
+Use `--top-k` to change the number of references. Omit `--output` to print JSON
+instead. Existing output files are never overwritten. The tool reuses local
+weights and queries the existing index; it does not generate a description.
+Similarity scores measure embedding matches, not diagnostic confidence.
+
+The `ImageRetriever` class can be reused for multiple queries in one process,
+keeping the model loaded. Call `close()` when finished to release Qdrant.
+
 ## Results and Evaluation
 
 All six approaches indexed 2,599 training images and retrieved references for
