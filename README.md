@@ -53,7 +53,28 @@ The database files and Python environment are ignored by Git.
 
 The planned record contains one training-image vector plus metadata for its
 image ID, local image path, original Q/A pairs, and source information.
-Preparing these records and generating PLIP embeddings are the next steps.
+
+## Prepare Training Records
+
+With the cleaned data available under `data/pathvqa_clean/`, run:
+
+```bash
+.venv/bin/python scripts/prepare_training_records.py
+```
+
+This groups the 17,971 cleaned training Q/A rows into 2,599 image records.
+It saves each original JPEG once in `data/prepared/train/images/` and writes
+one JSON record per image to `data/prepared/train/records.jsonl`.
+
+Each record contains an image ID based on its original byte checksum, a stable
+UUID for Qdrant, a repository-relative image path, and the original Q/A pairs.
+Each Q/A retains its cleaned row number and original file, row, and filename.
+Source row numbers are zero based. `summary.json` records counts and checksums.
+
+The script processes training data only and refuses to overwrite an existing
+prepared output or unfinished build directory. Images retain their original
+bytes and color modes; RGB conversion belongs to the later embedding step.
+These generated files remain ignored by Git.
 
 ## Project Documentation
 
